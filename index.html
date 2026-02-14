@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ADITYA DEGREE COLLEGE FOR WOMENS</title>
+
+<style>
+body{background:#0b1220;color:white;font-family:Arial;margin:0}
+header{background:#020b1a;padding:20px;text-align:center}
+section{padding:20px}
+input,select,button{padding:10px;margin:6px;width:90%;max-width:400px;border-radius:5px;border:none}
+button{background:#00b4d8;font-weight:bold}
+.card{background:#1b263b;padding:15px;margin:10px;border-radius:10px}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>ADITYA DEGREE COLLEGE FOR WOMENS</h1>
+<p>Data Analytics Using Python – Bootcamp</p>
+</header>
+
+<section>
+<h2>Student Submission</h2>
+
+<input id="name" placeholder="Full Name">
+<select id="team">
+<option>Team 1</option><option>Team 2</option><option>Team 3</option>
+<option>Team 4</option><option>Team 5</option><option>Team 6</option>
+<option>Team 7</option><option>Team 8</option><option>Team 9</option>
+<option>Team 10</option><option>Team 11</option><option>Team 12</option>
+<option>Team 13</option><option>Team 14</option><option>Team 15</option>
+<option>Team 16</option><option>Team 17</option><option>Team 18</option>
+<option>Team 19</option><option>Team 20</option>
+</select>
+<input id="section" placeholder="Section">
+<input id="project" placeholder="Project Title">
+<input id="github" placeholder="GitHub Link">
+<input id="ppt" placeholder="PPT Link">
+<input id="photo" placeholder="Photo URL">
+
+<button onclick="submitData()">Submit</button>
+<p id="msg"></p>
+</section>
+
+<section>
+<h2>Live Student Data</h2>
+<div id="data"></div>
+</section>
+
+<script>
+const API="PASTE_YOUR_GOOGLE_SCRIPT_URL";
+const SHEET="PASTE_YOUR_SHEET_CSV_LINK";
+
+function submitData(){
+fetch(API,{
+method:"POST",
+body:JSON.stringify({
+name:name.value,
+team:team.value,
+section:section.value,
+project:project.value,
+github:github.value,
+ppt:ppt.value,
+photo:photo.value
+})
+}).then(r=>r.text()).then(t=>{
+msg.innerHTML="✅ Submitted Successfully";
+loadData();
+});
+}
+
+function loadData(){
+fetch(SHEET)
+.then(r=>r.text())
+.then(t=>{
+let rows=t.split("\n").slice(1);
+data.innerHTML="";
+rows.forEach(r=>{
+let c=r.split(",");
+data.innerHTML+=`
+<div class="card">
+<b>${c[0]}</b> – ${c[1]}<br>
+${c[3]}<br>
+<a href="${c[4]}">GitHub</a> | <a href="${c[5]}">PPT</a>
+</div>`;
+});
+});
+}
+
+loadData();
+</script>
+
+</body>
+</html>
